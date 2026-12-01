@@ -199,14 +199,16 @@
     if (isShopper()) {
       return greet() + "\n\n" +
         "Thanks for shopping at our estate sale.\n\n" +
-        "Would you leave us a Google review? Just tell people what you found and how the sale went. " +
+        "Would you leave us a Google review?\n\n" +
+        "Just tell people what you found and how the sale went. " +
         "Your review helps more people discover our sales.\n\n" +
         REVIEW_LINK + "\n\n" +
         "Thank you!\n" + OWNER;
     }
     return greet() + "\n\n" +
       "Thank you for choosing " + BIZ + ".\n\n" +
-      "Would you leave us a Google review? Just tell people what we did and how it helped. " +
+      "Would you leave us a Google review?\n\n" +
+      "Just tell people what we did and how it helped. " +
       "Your review makes it easier for other families to find us when they need us most.\n\n" +
       REVIEW_LINK + "\n\n" +
       "Thank you!\n" + OWNER;
@@ -217,7 +219,7 @@
       return greet() + "\n\n" +
         "Thanks for coming out to our estate sale. We hope you found something you love.\n\n" +
         "If anything could have gone better, just reply to this email. It comes straight to me.\n\n" +
-        "If you enjoyed the sale, it would mean a lot if you left us a review on Google. " +
+        "If you enjoyed the sale, it would mean a lot if you left us a review on Google.\n\n" +
         "Just tell people what you found and how the sale went. Your review helps more people discover our sales.\n\n" +
         REVIEW_LINK + "\n\n" +
         "See upcoming sales at JamesMajorEstateSales.com\n\n" +
@@ -225,7 +227,7 @@
     }
     return greet() + "\n\nThank you for trusting us with your estate sale.\n\n" +
       "If there's anything we could have done better, just reply to this email. It comes straight to me.\n\n" +
-      "If you were happy with how things went, it would mean a lot if you left us a review on Google. " +
+      "If you were happy with how things went, it would mean a lot if you left us a review on Google.\n\n" +
       "Just tell people what we did and how it helped. Your review makes it easier for other families to find us when they need us most.\n\n" +
       REVIEW_LINK + "\n\nThank you,\n" + OWNER + "\n" + BIZ;
   }
