@@ -51,6 +51,31 @@
     flex: 1;
   }
   .hint { text-align: center; font-size: 1rem; margin: 4px 0 16px; opacity: .8; }
+  .switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--black);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+  .switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .switch label {
+    margin: 0;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    background: #fff;
+    cursor: pointer;
+  }
+  .switch label + input + label { border-left: 2px solid var(--black); }
+  .switch input:checked + label { background: var(--black); color: var(--cream); }
+  .switch input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: -5px; }
   label { display: block; font-weight: 600; font-size: .95rem; margin: 0 0 6px; }
   input {
     width: 100%;
@@ -116,6 +141,14 @@
 <main>
   <p class="hint">Ask a happy customer for a Google review.</p>
 
+  <fieldset class="switch">
+    <legend>Who are you asking?</legend>
+    <input type="radio" name="who" id="whoFamily" value="family" checked>
+    <label for="whoFamily">Family</label>
+    <input type="radio" name="who" id="whoShopper" value="shopper">
+    <label for="whoShopper">Shopper</label>
+  </fieldset>
+
   <label for="first">Customer's first name (optional)</label>
   <input id="first" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Linda">
 
@@ -150,7 +183,27 @@
     return n ? "Hi " + n + "!" : "Hi!";
   };
 
+  // Family = someone who hired James to run their sale. Shopper = someone who bought at a sale.
+  const WHO_KEY = "jmes-review-who";
+  const isShopper = () => document.getElementById("whoShopper").checked;
+  try {
+    if (localStorage.getItem(WHO_KEY) === "shopper") document.getElementById("whoShopper").checked = true;
+  } catch (e) {}
+  document.querySelectorAll('input[name="who"]').forEach((r) =>
+    r.addEventListener("change", () => {
+      try { localStorage.setItem(WHO_KEY, isShopper() ? "shopper" : "family"); } catch (e) {}
+    })
+  );
+
   function textBody() {
+    if (isShopper()) {
+      return greet() + "\n\n" +
+        "Thanks for shopping at our estate sale.\n\n" +
+        "Would you leave us a Google review? Just tell people what you found and how the sale went. " +
+        "Your review helps more people discover our sales.\n\n" +
+        REVIEW_LINK + "\n\n" +
+        "Thank you!\n" + OWNER;
+    }
     return greet() + "\n\n" +
       "Thank you for choosing " + BIZ + ".\n\n" +
       "Would you leave us a Google review? Just tell people what we did and how it helped. " +
@@ -160,6 +213,16 @@
   }
 
   function emailBody() {
+    if (isShopper()) {
+      return greet() + "\n\n" +
+        "Thanks for coming out to our estate sale. We hope you found something you love.\n\n" +
+        "If anything could have gone better, just reply to this email. It comes straight to me.\n\n" +
+        "If you enjoyed the sale, it would mean a lot if you left us a review on Google. " +
+        "Just tell people what you found and how the sale went. Your review helps more people discover our sales.\n\n" +
+        REVIEW_LINK + "\n\n" +
+        "See upcoming sales at JamesMajorEstateSales.com\n\n" +
+        "Thank you,\n" + OWNER + "\n" + BIZ;
+    }
     return greet() + "\n\nThank you for trusting us with your estate sale.\n\n" +
       "If there's anything we could have done better, just reply to this email. It comes straight to me.\n\n" +
       "If you were happy with how things went, it would mean a lot if you left us a review on Google. " +
