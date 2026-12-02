@@ -166,7 +166,7 @@
 
 <script>
   // Demo page for home trades. Personalize with URL parameters, e.g.
-  // /demo/?biz=Acme%20Epoxy%20Floors&owner=Mike&type=salon
+  // /demo/?biz=Acme%20Epoxy%20Floors&owner=Mike
   const params = new URLSearchParams(location.search);
   const clean = (v, max) => (v || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, max);
   const BIZ = clean(params.get("biz"), 60) || "[Your Business Name]";
@@ -175,38 +175,6 @@
   const rawLink = clean(params.get("link"), 200);
   const REVIEW_LINK = /^https:\/\/(g\.page\/r\/|search\.google\.com\/local\/writereview|www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/.test(rawLink)
     ? rawLink : "[Your Google review link]";
-
-  // Business type changes the wording: ?type=salon, ?type=accounting, ?type=general (default: home trades).
-  const TYPES = {
-    home: {
-      who: "customer",
-      thanks: "Thank you for trusting us with your home.",
-      happy: "If you were happy with the work",
-      why: "Your review makes it easier for other homeowners to find someone they can trust."
-    },
-    salon: {
-      who: "client",
-      thanks: "Thank you for coming in. We loved having you!",
-      happy: "If you loved your visit",
-      why: "Your review helps other people find a salon they can trust."
-    },
-    accounting: {
-      who: "client",
-      thanks: "Thank you for trusting us with your finances.",
-      happy: "If you were happy with our work",
-      why: "Your review makes it easier for other people to find an accountant they can trust."
-    },
-    general: {
-      who: "customer",
-      thanks: "Thank you for choosing us.",
-      happy: "If you were happy with your experience",
-      why: "Your review helps other people find a business they can trust."
-    }
-  };
-  const T = TYPES[(params.get("type") || "").toLowerCase()] || TYPES.home;
-  document.querySelector(".hint").textContent = "Ask a happy " + T.who + " for a Google review.";
-  document.querySelector('label[for="first"]').textContent =
-    T.who.charAt(0).toUpperCase() + T.who.slice(1) + "'s first name (optional)";
 
   if (params.get("biz")) {
     const logo = document.getElementById("logo");
@@ -227,18 +195,18 @@
       "Thank you for choosing " + BIZ + ".\n\n" +
       "Would you leave us a Google review?\n\n" +
       "Just tell people what we did and how it helped. " +
-      T.why + "\n\n" +
+      "Your review helps other people find a business they can trust.\n\n" +
       REVIEW_LINK + "\n\n" +
       "Thank you!\n" + OWNER;
   }
 
   function emailBody() {
     return greet() + "\n\n" +
-      T.thanks + "\n\n" +
+      "Thank you for choosing us.\n\n" +
       "If there's anything we could have done better, just reply to this email. It comes straight to me.\n\n" +
-      T.happy + ", it would mean a lot if you left us a review on Google.\n\n" +
+      "If you were happy with your experience, it would mean a lot if you left us a review on Google.\n\n" +
       "Just tell people what we did and how it helped. " +
-      T.why + "\n\n" +
+      "Your review helps other people find a business they can trust.\n\n" +
       REVIEW_LINK + "\n\n" +
       "Thank you,\n" + OWNER + "\n" + BIZ;
   }
